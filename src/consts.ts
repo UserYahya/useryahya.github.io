@@ -22,3 +22,47 @@ export function commonsThumb(file: string, width: (typeof COMMONS_THUMB_WIDTHS)[
   const encoded = encodeURIComponent(name);
   return `https://upload.wikimedia.org/wikipedia/commons/thumb/${hash[0]}/${hash.slice(0, 2)}/${encoded}/${width}px-${encoded}`;
 }
+
+export const SITE_URL = 'https://yahya.bd';
+
+/**
+ * The site owner as a schema.org Person. Emitted on every page (via SEO.astro) so search and
+ * answer engines can tie every article to the same entity and its other profiles (sameAs).
+ */
+export const PERSON_JSONLD = {
+  '@type': 'Person',
+  '@id': `${SITE_URL}/#person`,
+  name: 'মুহাম্মদ ইয়াহিয়া',
+  alternateName: ['Muhammad Yahya', 'Yahya'],
+  url: `${SITE_URL}/about/`,
+  image: `${SITE_URL}/images/yahya.png`,
+  jobTitle: 'Development Professional',
+  nationality: 'Bangladeshi',
+  alumniOf: [
+    {
+      '@type': 'CollegeOrUniversity',
+      name: 'Bangladesh University of Engineering and Technology (BUET)',
+    },
+  ],
+  description:
+    'মুহাম্মদ ইয়াহিয়া একজন ডেভেলপমেন্ট প্রফেশনাল, যিনি প্রযুক্তি, উন্মুক্ত জ্ঞান, ডিজিটাল ট্রাস্ট অ্যান্ড সেফটি, কমিউনিটি ডেভেলপমেন্ট ও তথ্যভিত্তিক উদ্যোগের সংযোগস্থলে কাজ করেন।',
+  sameAs: [
+    'https://meta.wikimedia.org/wiki/User:Yahya',
+    'https://github.com/UserYahya',
+    'https://linkedin.com/in/ieahhiea',
+    'https://mudra.yahya.bd',
+  ],
+  knowsAbout: [
+    'Open Knowledge',
+    'Community Development',
+    'Digital Trust & Safety',
+    'Technology',
+    'Data & Analytics',
+    'Wikimedia Governance',
+    'Wikidata & Structured Data',
+    'Business Information Technology',
+    'Mathematics',
+    'Digital Policy',
+    'Travel & Documentation',
+  ],
+};

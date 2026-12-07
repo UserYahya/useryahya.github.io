@@ -1,4 +1,6 @@
 ---
+import { PERSON_JSONLD } from '../consts';
+
 export interface Props {
   title?: string;
   description?: string;
@@ -19,14 +21,6 @@ const siteName = "মুহাম্মদ ইয়াহিয়া";
 const siteDescription = "মুহাম্মদ ইয়াহিয়ার ব্যক্তিগত পোর্টফোলিও ও বাংলা ব্লগ। উইকিমিডিয়া স্টুয়ার্ড, উন্মুক্ত জ্ঞানের দর্শন, প্রযুক্তি ও সমাজভাবনার এক কাব্যিক ক্যানভাস।";
 const siteUrl = "https://yahya.bd";
 const defaultImage = `${siteUrl}/images/og.png`;
-
-// Profiles that identify the same person (helps search engines build a knowledge panel)
-const sameAs = [
-  "https://meta.wikimedia.org/wiki/User:Yahya",
-  "https://github.com/UserYahya",
-  "https://linkedin.com/in/ieahhiea",
-  "https://mudra.yahya.bd",
-];
 
 const {
   title,
@@ -55,15 +49,7 @@ if (title) {
 const imageUrl = image.startsWith('http') ? image : `${siteUrl}${image.startsWith('/') ? '' : '/'}${image}`;
 const canonical = canonicalURL.toString();
 
-const person = {
-  "@type": "Person",
-  "@id": `${siteUrl}/#person`,
-  "name": siteName,
-  "alternateName": "Yahya",
-  "url": `${siteUrl}/about/`,
-  "image": `${siteUrl}/images/yahya.png`,
-  "sameAs": sameAs,
-};
+const person = PERSON_JSONLD;
 
 const website = {
   "@type": "WebSite",

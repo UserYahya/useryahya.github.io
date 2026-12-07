@@ -28,6 +28,8 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
     sitemap({
+      // Static pages served from public/ that Astro doesn't know about
+      customPages: ['https://yahya.bd/tesla/'],
       filter: (page) => !page.includes('/admin/'),
       serialize(item) {
         const lastmod = postDates.get(item.url);

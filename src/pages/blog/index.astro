@@ -8,12 +8,37 @@ const sortedPosts = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDa
 
 // Get unique categories
 const categories = Array.from(new Set(posts.map((p) => p.data.category)));
+
+const pageTitle = 'ব্লগ আর্কাইভ';
+const pageDescription = 'মুহাম্মদ ইয়াহিয়ার সমস্ত বাংলা প্রবন্ধ, ভ্রমণ কাহিনী এবং চিন্তাভাবনার পূর্ণাঙ্গ আর্কাইভ।';
+
+// Lists every post for search and answer engines, in the same order as the page
+const collectionJsonLd = {
+  '@type': 'CollectionPage',
+  '@id': 'https://yahya.bd/blog/#collection',
+  url: 'https://yahya.bd/blog/',
+  name: pageTitle,
+  description: pageDescription,
+  inLanguage: 'bn',
+  isPartOf: { '@id': 'https://yahya.bd/#website' },
+  author: { '@id': 'https://yahya.bd/#person' },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: sortedPosts.map((post, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `https://yahya.bd/blog/${post.slug}/`,
+      name: post.data.title,
+    })),
+  },
+};
 ---
 
 <BaseLayout
-  title="ব্লগ আর্কাইভ"
-  description="মুহাম্মদ ইয়াহিয়ার সমস্ত বাংলা প্রবন্ধ, ভ্রমণ কাহিনী এবং চিন্তাভাবনার পূর্ণাঙ্গ আর্কাইভ।"
+  title={pageTitle}
+  description={pageDescription}
   activeNav="blog"
+  seo={{ title: pageTitle, description: pageDescription, jsonLd: collectionJsonLd }}
 >
   <div class="space-y-12">
     <!-- Header -->
@@ -21,9 +46,9 @@ const categories = Array.from(new Set(posts.map((p) => p.data.category)));
       <div class="inline-flex items-center gap-2 px-3 py-1 bg-gold/15 dark:bg-gold/10 border border-gold/40 text-xs font-semibold text-secondary dark:text-gold uppercase tracking-widest">
         আর্কাইভ
       </div>
-      <h2 class="font-tiro text-3xl sm:text-4xl font-bold text-ink dark:text-dark-text leading-tight">
+      <h1 class="font-tiro text-3xl sm:text-4xl font-bold text-ink dark:text-dark-text leading-tight">
         সকল লেখালেখি
-      </h2>
+      </h1>
       <p class="font-body text-base text-slate dark:text-dark-muted max-w-2xl leading-relaxed">
         প্রযুক্তি, ভ্রমণ, দর্শন এবং জীবনের নানা অনুষঙ্গ নিয়ে সাজানো প্রবন্ধ ও স্মৃতিকথা।
       </p>
